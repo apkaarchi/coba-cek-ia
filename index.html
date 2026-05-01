@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>first date aura n rafchi</title>
+	<meta name="description" content="First date aura n rafchi — momen lucu dan seimut mungkin.">
+	<style>
+		:root{--bg1:#ffeef8;--bg2:#fff7f0;--accent:#ff6fa3;--soft:#ffd9ec;--glass:rgba(255,255,255,0.6)}
+		*{box-sizing:border-box}body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:linear-gradient(135deg,var(--bg1),var(--bg2));min-height:100vh;color:#333}
+		header{padding:28px 20px;text-align:center}
+		h1{margin:0;font-size:2rem;color:#ff4d8a;letter-spacing:0.4px}
+		p.lead{margin:6px 0 0;color:#7a2b46}
+
+		/* Cute ornaments */
+		.ornaments{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+		.heart{position:absolute;width:42px;height:42px;background:radial-gradient(circle at 35% 30%,#fff,#ffd9ec 40%),var(--accent);transform:rotate(-45deg);border-radius:50% 50% 0 50%;opacity:0.9;animation:float 6s ease-in-out infinite}
+		/* small ornament variants (generated) */
+		.mini-heart{background:radial-gradient(circle at 35% 30%,#fff,#ffe7f0 40%),var(--accent);opacity:0.7}
+		.mini-star{background:linear-gradient(45deg,#fff6,#ffd6);border-radius:50%;opacity:0.7}
+
+		/* slow drifting motion for ornaments so they move around the screen */
+		.mini-heart, .mini-star, .heart{animation-name:drift;animation-timing-function:linear;animation-iteration-count:infinite;animation-direction:alternate;transform-origin:center}
+
+		@keyframes drift{
+			0%{transform:translate(0,0) rotate(-5deg)}
+			25%{transform:translate(-18px,8px) rotate(2deg)}
+			50%{transform:translate(6px,22px) rotate(6deg)}
+			75%{transform:translate(22px,-6px) rotate(-3deg)}
+			100%{transform:translate(0,0) rotate(-5deg)}
+		}
+		.heart:after,.heart:before{content:"";position:absolute;width:42px;height:42px;border-radius:50%;background:inherit}
+		.heart:before{top:-21px;left:0}
+		.heart:after{left:21px;top:0}
+		@keyframes float{0%{transform:translateY(0) rotate(-45deg);opacity:0.95}50%{transform:translateY(-30px) rotate(-45deg);opacity:0.7}100%{transform:translateY(0) rotate(-45deg);opacity:0.95}}
+		/* scattered small stars */
+		.star{position:absolute;width:8px;height:8px;background:linear-gradient(45deg,#fff3, #ffd6);border-radius:50%;filter:drop-shadow(0 1px 0 rgba(0,0,0,0.05));animation:twinkle 3s infinite}
+		@keyframes twinkle{0%{opacity:0.6}50%{opacity:1;transform:scale(1.2)}100%{opacity:0.6}}
+
+		/* Carousel */
+		.wrap{max-width:920px;margin:18px auto;padding:18px}
+		.card{background:var(--glass);backdrop-filter:blur(6px);border-radius:14px;padding:14px;box-shadow:0 8px 30px rgba(40,10,30,0.08)}
+		.gallery-row{display:flex;gap:16px;align-items:flex-start}
+		.carousel{flex:1;position:relative;overflow:hidden;border-radius:12px}
+		.info{width:320px;padding:12px}
+		.info h2{margin:6px 0 8px;color:#ff4d8a}
+		.info p{margin:0 0 8px;color:#6b2741}
+		.info .meta{color:#9b5a72;font-size:14px;margin-top:10px}
+		.carousel{position:relative;overflow:hidden;border-radius:12px}
+		.slides{display:flex;transition:transform 1s cubic-bezier(.22,.9,.29,1);z-index:0}
+		.slide{min-width:100%;position:relative}
+		/* enforce 1:1 aspect ratio (square) and responsive sizing */
+		.slide img{width:100%;height:auto;object-fit:cover;display:block;border-radius:12px;aspect-ratio:1/1;pointer-events:none}
+		.caption{position:absolute;left:18px;bottom:18px;background:linear-gradient(90deg,rgba(255,255,255,0.85),rgba(255,255,255,0.6));padding:10px 14px;border-radius:10px;color:#6b2741;max-width:82%}
+
+		/* controls */
+		.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;color:#7a2b46;font-weight:700;cursor:pointer;border:3px solid rgba(255,255,255,0.5);z-index:9999;pointer-events:auto}
+		.nav.left{left:12px}
+		.nav.right{right:12px}
+		.dots{display:flex;gap:8px;justify-content:center;margin-top:12px;position:relative;z-index:20}
+		.dot{width:10px;height:10px;border-radius:50%;background:#ffd6e8;cursor:pointer;opacity:0.6}
+		.dot.active{background:var(--accent);transform:scale(1.1);opacity:1}
+
+		/* responsive */
+		@media (max-width:900px){
+			.wrap{padding:12px}
+			.card{padding:12px}
+			.caption{font-size:15px;padding:8px 12px}
+			.gallery-row{flex-direction:column}
+			.info{width:100%}
+		}
+		@media (max-width:700px){
+			.slide img{aspect-ratio:1/1}
+			.caption{font-size:14px;padding:8px 10px}
+			.nav{width:52px;height:52px}
+			.nav.left{left:8px}
+			.nav.right{right:8px}
+			.dots{gap:6px}
+		}
+
+		/* allow horizontal touch swipes on carousel */
+		.carousel{touch-action:pan-y}
+	</style>
+</head>
+<body>
+	<div class="ornaments">
+		<div class="heart" style="left:8%;top:10%;width:56px;height:56px;animation-duration:7s"></div>
+		<div class="heart" style="left:72%;top:8%;width:48px;height:48px;animation-duration:5.2s;opacity:0.85"></div>
+		<div class="heart" style="left:30%;top:70%;width:38px;height:38px;animation-duration:6.3s;opacity:0.9"></div>
+		<div class="heart" style="left:86%;top:52%;width:28px;height:28px;animation-duration:4.8s;opacity:0.85"></div>
+		<div class="star" style="left:14%;top:38%;animation-duration:3.2s"></div>
+		<div class="star" style="left:54%;top:24%;animation-duration:2.4s"></div>
+		<div class="star" style="left:40%;top:86%;animation-duration:3.8s"></div>
+	</div>
+
+	<header>
+		<h1>first date aura n rafchi</h1>
+		<p class="lead">Selucu dan seimut mungkin — momen-momen kecil yang hangat</p>
+	</header>
+
+	<main class="wrap">
+		<div class="card">
+			<div class="gallery-row">
+				<div class="carousel" id="carousel">
+					<div class="slides" id="slides">
+					<div class="slide">
+						<img src="img\awa1.jpeg" alt="Foto 1">
+						<div class="caption"><strong>jir mirror di ohsome</strong>  INII GATAUU FOTO APAAA tapi bagus awaokaowkoakw</div>
+					</div>
+					<div class="slide">
+						<img src="img\awa2.jpeg" alt="Foto 2">
+						<div class="caption"><strong>nahh ini mirror sebelum potobut lift</strong>  inii juga asal cekrekk tapi aku sukaa soalnya dia disini cantikk</div>
+					</div>
+					<div class="slide">
+						<img src="img\awa5.jpeg" alt="Foto 3">
+						<div class="caption"><strong>foto pas makan niee</strong>  disinii kitaa abis maem ayam kremeess trus fotoan ginii, lucuu kannnn</div>
+					</div>
+					<div class="slide">
+						<img src="img\awa4.jpeg" alt="Foto 4">
+						<div class="caption"><strong>kaloo ini fotoo dijalann</strong>  inii selfie pas otw kemanaa yaa, duh lupaa</div>
+					</div>
+					<div class="slide">
+						<img src="img\awa7.jpeg" alt="Foto 5">
+						<div class="caption"><strong>inii juga mirror sebelum potobutt liftt </strong>  inii jugaa ga kalahh cute samaa yang tadii</div>
+					</div>
+					<div class="slide">
+						<img src="img\awa3.jpeg" alt="Foto 6">
+						<div class="caption"><strong>kaloo inii selfie di ayam kremess jugaa</strong>  kamuuu disini lucuu n cantikkk bangett, sumpahh sukaa fotonyaaa</div>
+					</div>
+					<div class="slide">
+						<img src="img\awa6.jpeg" alt="Foto 7">
+						<div class="caption"><strong>wahh mirror potobutt lagii niee</strong>  SAMAAA AJAA NI LUCUU JUGA AHH MIRROR DISINII</div>
+					</div>
+					</div>
+
+					<div class="nav left" id="prev">‹</div>
+					<div class="nav right" id="next">›</div>
+				</div>
+
+				<div class="dots" id="dots" aria-hidden="false"></div>
+
+				<!-- Info column -->
+				<div class="info" id="info">
+					<h2 id="info-title">First date(?)</h2>
+					<p id="info-body">wahh disinii si aku suka banget sama kepositifannya dia dan ke ceriannya siii</p>
+					<p class="meta">nih nih 7 foto foto kita</p>
+				</div>
+			</div>
+	</main>
+
+	<script>
+		(function(){
+			const slides = document.getElementById('slides');
+			const slidesCount = slides.children.length;
+			const dots = document.getElementById('dots');
+			let idx = 0, timer=null;
+
+			// build dots
+			for(let i=0;i<slidesCount;i++){const d=document.createElement('div');d.className='dot';d.dataset.i=i;d.addEventListener('click',()=>goTo(i));dots.appendChild(d)}
+			const dotElems = dots.children;
+
+			function update(){
+				slides.style.transform = `translateX(${-idx*100}%)`;
+				for(let i=0;i<dotElems.length;i++){
+					dotElems[i].classList.toggle('active', i===idx);
+				}
+			}
+
+			function next(){idx=(idx+1)%slidesCount; update()}
+			function prev(){idx=(idx-1+slidesCount)%slidesCount; update()}
+			function goTo(i){idx=i; resetTimer(); update()}
+
+			const nextBtn = document.getElementById('next');
+			const prevBtn = document.getElementById('prev');
+			if(nextBtn) nextBtn.addEventListener('click',()=>{next();resetTimer()});
+			if(prevBtn) prevBtn.addEventListener('click',()=>{prev();resetTimer()});
+
+			// autoplay
+			function startTimer(){timer=setInterval(next,4000)}
+			function resetTimer(){clearInterval(timer);startTimer()}
+			startTimer(); update();
+
+			// pause on hover
+			const carousel = document.getElementById('carousel');
+			carousel.addEventListener('mouseenter',()=>clearInterval(timer));
+			carousel.addEventListener('mouseleave',()=>startTimer());
+
+			// keyboard
+			window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')prev();if(e.key==='ArrowRight')next()});
+
+			// touch / swipe support for mobile
+			let touchStartX = 0, touchEndX = 0;
+			carousel.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, {passive:true});
+			carousel.addEventListener('touchend', (e) => { touchEndX = e.changedTouches[0].clientX; handleSwipe(); }, {passive:true});
+			function handleSwipe(){
+				const dx = touchStartX - touchEndX;
+				if(Math.abs(dx) > 50){ if(dx > 0) { next(); } else { prev(); } resetTimer(); }
+			}
+
+			// pointer drag (optional) for desktops with touchpad/stylus
+			let pointerDown = false, pointerX=0;
+			carousel.addEventListener('pointerdown', (e)=>{
+				// don't start drag when clicking nav buttons or dots
+				if(e.target.closest('.nav') || e.target.closest('.dot')) return;
+				pointerDown=true; pointerX=e.clientX;
+				try{ carousel.setPointerCapture(e.pointerId); }catch(err){}
+			}, {passive:true});
+			carousel.addEventListener('pointerup', (e)=>{
+				if(!pointerDown) return; pointerDown=false;
+				const dx = pointerX - e.clientX;
+				if(Math.abs(dx) > 50){ if(dx>0) next(); else prev(); resetTimer(); }
+			}, {passive:true});
+			carousel.addEventListener('pointercancel', ()=>{ pointerDown=false; });
+
+			// generate many small ornaments dynamically
+			(function generateMiniOrnaments(){
+				const container = document.querySelector('.ornaments');
+				if(!container) return;
+				const hearts = 30, stars = 40;
+				for(let i=0;i<hearts;i++){
+					const el = document.createElement('div');
+					el.className = 'heart mini-heart';
+					const size = 8 + Math.floor(Math.random()*18); // 8-25px
+					el.style.width = size+'px';
+					el.style.height = size+'px';
+					el.style.left = (Math.random()*100).toFixed(2)+'%';
+					el.style.top = (Math.random()*100).toFixed(2)+'%';
+					el.style.opacity = (0.25 + Math.random()*0.7).toFixed(2);
+					el.style.animationDuration = (3 + Math.random()*6).toFixed(1) + 's';
+					container.appendChild(el);
+				}
+				for(let i=0;i<stars;i++){
+					const el = document.createElement('div');
+					el.className = 'star mini-star';
+					const size = 4 + Math.floor(Math.random()*12); // 4-15px
+					el.style.width = size+'px';
+					el.style.height = size+'px';
+					el.style.left = (Math.random()*100).toFixed(2)+'%';
+					el.style.top = (Math.random()*100).toFixed(2)+'%';
+					el.style.opacity = (0.2 + Math.random()*0.8).toFixed(2);
+					el.style.animationDuration = (2 + Math.random()*4).toFixed(1) + 's';
+					container.appendChild(el);
+				}
+			})();
+		})();
+	</script>
+</body>
+</html>
+
